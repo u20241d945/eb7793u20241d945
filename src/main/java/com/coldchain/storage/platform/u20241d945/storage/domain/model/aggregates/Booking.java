@@ -11,16 +11,16 @@ import java.time.LocalDateTime;
  * A registered booking that establishes a room.
  *
  * @param id the generated identifier, or null for a new booking
- * @param productCode the external identifier of the referenced product
+ * @param roomCode the external identifier of the referenced product
  * @param amount amount between 1 and 10000 inclusive
  * @param bookingStatus the status of the booking
  * @param generatedAt when the booking was generated, in server-local time
  */
-public record Booking(Long id, String productCode, Integer amount, BookingStatus bookingStatus,
+public record Booking(Long id, String roomCode, Integer amount, BookingStatus bookingStatus,
                       LocalDateTime generatedAt) {
     public Booking {
-        if (productCode == null || productCode.isBlank()) {
-            throw new InvalidBookingException("productCode", "validation.productCode.required");
+        if (roomCode == null || roomCode.isBlank()) {
+            throw new InvalidBookingException("roomCode", "validation.roomCode.required");
         }
         if (amount == null) {
             throw new InvalidBookingException("amount", "validation.amount.required");
