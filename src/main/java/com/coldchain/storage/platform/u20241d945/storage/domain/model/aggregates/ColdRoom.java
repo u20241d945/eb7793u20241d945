@@ -34,18 +34,18 @@ public class ColdRoom {
         this.location = location;
         this.amount=amount;
         this.unit=unit;
-        updateAvailableCapacity(amount);
+        updateAmount(amount);
     }
 
     /**
-     * Updates the quantity preferred for this room.
+     * Updates the amount for this room.
      *
-     * @param quantity the new positive quantity
+     * @param amount the new positive amount
      */
-    public void updateAvailableCapacity(Integer quantity) {
-        if (quantity == null || quantity <= 0) {
-            throw new IllegalArgumentException("Available capacity must be positive.");
+    public void updateAmount(Integer amount) {
+        if (amount == null || amount <= 0) {
+            throw new IllegalArgumentException("Available amount must be positive.");
         }
-        amount = quantity;
+        amount = amount;
     }
 }
