@@ -20,10 +20,10 @@ public class ApplicationReadyEventHandler {
     @EventListener(ApplicationReadyEvent.class)
     @Transactional
     public void seedRooms() {
-        insertIfMissing(new RoomCode("CC-42001"), "LIM01", 12000,"kg");
-        insertIfMissing(new RoomCode("CC-42001"), "LIM01", 85,"ton");
-        insertIfMissing(new RoomCode("CC-42001"), "LIM01", 0,"kg");
-        insertIfMissing(new RoomCode("CC-42001"), "LIM01", 6450,"kg");
+        insertIfMissing(new RoomCode("CC-420001"), "LIM01", 12000,"kg");
+        insertIfMissing(new RoomCode("CC-420002"), "LIM02", 85,"ton");
+        insertIfMissing(new RoomCode("CC-420003"), "LIM03", 0,"kg");
+        insertIfMissing(new RoomCode("CC-420004"), "LIM04", 6450,"kg");
 
     }
 
