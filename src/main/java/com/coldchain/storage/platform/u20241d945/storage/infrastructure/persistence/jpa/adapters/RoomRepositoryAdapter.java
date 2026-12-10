@@ -41,7 +41,7 @@ public class RoomRepositoryAdapter implements RoomRepository {
     }
 
     @Override
-    public void updatePreferredQuantity(ColdRoom room) {
+    public void updateAmount(ColdRoom room) {
         var entity = rooms.findById(room.getId()).orElseThrow();
         entity.setAmount(room.getAmount());
     }

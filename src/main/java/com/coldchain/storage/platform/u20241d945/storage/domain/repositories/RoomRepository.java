@@ -16,5 +16,5 @@ public interface RoomRepository {
 
     void insert(ColdRoom coldRoom);
 
-    void updatePreferredQuantity(ColdRoom coldRoom);
+    void updateAmount(ColdRoom coldRoom);
 }
