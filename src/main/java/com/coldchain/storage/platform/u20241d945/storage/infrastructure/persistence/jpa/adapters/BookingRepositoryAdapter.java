@@ -3,23 +3,23 @@ package com.coldchain.storage.platform.u20241d945.storage.infrastructure.persist
 
 import com.coldchain.storage.platform.u20241d945.storage.domain.model.aggregates.Booking;
 import com.coldchain.storage.platform.u20241d945.storage.domain.repositories.BookingRepository;
-import com.coldchain.storage.platform.u20241d945.storage.infrastructure.persistence.jpa.assemblers.OperationPersistenceAssembler;
-import com.coldchain.storage.platform.u20241d945.storage.infrastructure.persistence.jpa.repositories.OperationJpaRepository;
+import com.coldchain.storage.platform.u20241d945.storage.infrastructure.persistence.jpa.assemblers.BookingPersistenceAssembler;
+import com.coldchain.storage.platform.u20241d945.storage.infrastructure.persistence.jpa.repositories.BookingJpaRepository;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
-/** Implements operation inserts and returns generated values at database precision. */
+/** Implements booking inserts and returns generated values at database precision. */
 @Repository
 @RequiredArgsConstructor
 public class BookingRepositoryAdapter implements BookingRepository {
-    private final OperationJpaRepository operations;
+    private final BookingJpaRepository bookings;
     private final EntityManager entityManager;
 
     @Override
     public SavedBooking insert(Booking booking) {
-        var entity = operations.saveAndFlush(OperationPersistenceAssembler.newEntity(booking));
+        var entity = bookings.saveAndFlush(BookingPersistenceAssembler.newEntity(booking));
         entityManager.refresh(entity);
-        return OperationPersistenceAssembler.toSavedOperation(entity);
+        return BookingPersistenceAssembler.toSavedOperation(entity);
     }
 }

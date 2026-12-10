@@ -5,7 +5,7 @@ package com.coldchain.storage.platform.u20241d945.storage.application.internal.e
 
 import com.coldchain.storage.platform.u20241d945.storage.domain.model.valueobjects.RoomCode;
 import com.coldchain.storage.platform.u20241d945.storage.domain.repositories.RoomRepository;
-import com.coldchain.storage.platform.u20241d945.storage.interfaces.events.OperationRegisteredEvent;
+import com.coldchain.storage.platform.u20241d945.storage.interfaces.events.BookingRegisteredEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 /** Applies the registered amount to the room in the operation's transaction. */
 @Component
 @RequiredArgsConstructor
-public class OperationRegisteredEventHandler {
+public class BookingRegisteredEventHandler {
     private final RoomRepository rooms;
 
     /**
@@ -22,7 +22,7 @@ public class OperationRegisteredEventHandler {
      * @param event the registration notification
      */
     @EventListener
-    public void on(OperationRegisteredEvent event) {
+    public void on(BookingRegisteredEvent event) {
         var product = rooms.findByCode(new RoomCode(event.roomCode()))
                 .orElseThrow(() -> new IllegalStateException("Room disappeared during registration: " + event.roomCode()));
         if (!product.getAmount().equals(event.amount())) {
