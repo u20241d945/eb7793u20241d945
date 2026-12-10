@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * A registered booking that establishes a room.
  *
  * @param id the generated identifier, or null for a new booking
- * @param roomCode the external identifier of the referenced product
+ * @param roomCode the external identifier of the referenced room
  * @param amount amount between 1 and 10000 inclusive
  * @param bookingStatus the status of the booking
  * @param generatedAt when the booking was generated, in server-local time
