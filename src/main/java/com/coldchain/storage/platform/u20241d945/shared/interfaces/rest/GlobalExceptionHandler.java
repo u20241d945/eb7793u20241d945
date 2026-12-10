@@ -1,6 +1,6 @@
 package com.coldchain.storage.platform.u20241d945.shared.interfaces.rest;
 
-import com.cfs.sparc.platform.practice.shared.interfaces.rest.LocalizedProblems.FieldViolation;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.*;
@@ -22,7 +22,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException exception,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         var violations = exception.getBindingResult().getFieldErrors().stream()
-                .map(error -> new FieldViolation(error.getField(), error.getDefaultMessage()))
+                .map(error -> new LocalizedProblems.FieldViolation(error.getField(), error.getDefaultMessage()))
                 .toList();
         return new ResponseEntity<>(problems.validation(violations), headers, status);
     }
