@@ -4,11 +4,11 @@ import lombok.Getter;
 
 /** Identifies a rejected field and the message to resolve at the HTTP boundary. */
 @Getter
-public class InvalidOperationException extends RuntimeException {
+public class InvalidBookingException extends RuntimeException {
     private final String field;
     private final String messageCode;
 
-    public InvalidOperationException(String field, String messageCode) {
+    public InvalidBookingException(String field, String messageCode) {
         super(messageCode);
         this.field = field;
         this.messageCode = messageCode;

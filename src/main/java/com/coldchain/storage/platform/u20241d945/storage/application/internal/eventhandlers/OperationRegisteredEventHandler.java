@@ -17,7 +17,7 @@ public class OperationRegisteredEventHandler {
     private final RoomRepository rooms;
 
     /**
-     * Changes the selected room only if its preferred quantity differs.
+     * Changes the selected room only if its preferred amount differs.
      *
      * @param event the registration notification
      */

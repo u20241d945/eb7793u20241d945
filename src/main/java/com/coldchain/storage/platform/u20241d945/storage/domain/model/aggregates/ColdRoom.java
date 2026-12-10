@@ -21,8 +21,8 @@ public class ColdRoom {
      * @param id the generated identifier, or null for a new room
      * @param code the unique code
      * @param location the nonblank display location
-     * @param amount the initial positive quantity
-     * @param unit the initial positive quantity
+     * @param amount the initial positive amount
+     * @param unit the initial positive amount
 
      */
     public ColdRoom(Long id, RoomCode code, String location, Integer amount,String unit) {
