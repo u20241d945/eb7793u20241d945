@@ -6,9 +6,9 @@ import com.coldchain.storage.platform.u20241d945.storage.domain.model.aggregates
 import com.coldchain.storage.platform.u20241d945.storage.domain.model.valueobjects.RoomCode;
 import com.coldchain.storage.platform.u20241d945.storage.infrastructure.persistence.jpa.entities.RoomPersistenceEntity;
 
-/** Maps a product between the storage domain and its persistence model. */
-public final class ProductPersistenceAssembler {
-    private ProductPersistenceAssembler() {
+/** Maps a room between the storage domain and its persistence model. */
+public final class RoomPersistenceAssembler {
+    private RoomPersistenceAssembler() {
     }
 
     public static ColdRoom toDomain(RoomPersistenceEntity entity) {
